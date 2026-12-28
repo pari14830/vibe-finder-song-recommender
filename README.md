@@ -25,13 +25,14 @@ the closest matches within the same cluster.
 
 1. **Scraping** — the current Billboard Hot 100 is scraped from the web.
 2. **Data collection** — for each song, audio features are gathered through the
-   Deezer and ReccoBeats public APIs, producing a dataset of ~1,365 tracks.
+   Deezer and ReccoBeats public APIs, producing a dataset of
+   1,265 songs. 100 audio-drama tracks that Deezer returned for "funk" were removed.
 3. **Clustering** — features are scaled, then **K-Means** groups the songs into
    **7 clusters**. The internal metrics (elbow, silhouette, Calinski-Harabasz,
    Davies-Bouldin) don't point to a single "best" number of clusters, so k = 7
-   was chosen as a practical balance and validated with the hit-rate test below.
-4. **Recommending** — for a chosen song, the app finds the nearest tracks
-   *inside its own cluster* using distances in the feature space.
+   was chosen as a practical balance, for more specific vibes.
+4. **Recommending** — for a chosen song, the app picks from the 15 nearest
+   tracks *inside its own cluster*, using distances in the feature space.
 
 ### Does it actually work?
 
@@ -41,10 +42,12 @@ original song (see `notebooks/gnod_evaluation.ipynb`):
 | Method | Same-genre hit rate |
 |---|---|
 | Random pick (whole library) | ~8% |
-| Closest songs in the same cluster (the app) | ~39% |
+| 5 closest songs in the same cluster | ~35% |
+| The app: 5 picks from the 15 closest | ~31% |
 
-The app's recommendations are about **5× better than random** — evidence that
-grouping songs by sound really does capture musical similarity.
+The 5 closest songs are about **4.5× better than random**, and the app's own picks
+about **4×**. This suggests that songs which sound close often share a genre, even
+though the model never sees the genre.
 
 ---
 
