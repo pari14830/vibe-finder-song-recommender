@@ -7,7 +7,7 @@ the closest matches within the same cluster.
 
 🔗 **Live app:** https://vibe-finder.streamlit.app/
 
-📊 **Presentation:** https://docs.google.com/presentation/d/13uJ_OAC1QGCYiFa7tUev3k1J1-n13SwI/edit
+📊 **Presentation:** [https://docs.google.com/presentation/d/13uJ_OAC1QGCYiFa7tUev3k1J1-n13SwI/edit](https://docs.google.com/presentation/d/13uJ_OAC1QGCYiFa7tUev3klJ1-n13SwI/edit?slide=id.p1#slide=id.p1)
 
 ---
 
