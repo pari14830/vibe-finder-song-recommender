@@ -1,4 +1,5 @@
 import html
+import os
 
 import numpy as np
 import pandas as pd
@@ -179,11 +180,13 @@ CHART_FEATURES = [
     "valence",
 ]
 PAGE_SIZE = 6
+DATA_FILE = "data/gnod_songs_clustered.csv"
 
 
 @st.cache_data
-def load_data():
-    return pd.read_csv("data/gnod_songs_clustered.csv")
+def load_data(file_time):
+    """Load the songs. A new file_time (last change of the file) makes Streamlit reload them."""
+    return pd.read_csv(DATA_FILE)
 
 
 @st.cache_data
@@ -194,7 +197,7 @@ def build_distances(frame):
     return distances
 
 
-df = load_data()
+df = load_data(os.path.getmtime(DATA_FILE))
 D = build_distances(df)
 cluster_profile = df.groupby("cluster")[FEATURES].mean()
 overall_mean = df[FEATURES].mean()
