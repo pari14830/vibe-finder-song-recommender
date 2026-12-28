@@ -430,7 +430,7 @@ with tab_discover:
             }
         )
         with st.expander("See why they match", expanded=False):
-            st.bar_chart(compare, height=220)
+            st.bar_chart(compare, height=220, stack=False)
             st.caption("Bars closer together mean the match shares that part of the sound.")
 
         for _, row in st.session_state.results.iterrows():
