@@ -58,6 +58,8 @@ though the model never sees the genre.
 - **Deezer** & **ReccoBeats** APIs (audio features)
 - **Streamlit** (web app)
 
+The Streamlit app was built with AI-assisted coding (Cursor). I reviewed and tested the code.
+
 ---
 
 ## Project structure
